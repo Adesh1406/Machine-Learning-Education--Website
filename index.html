@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | ML Education</title>
+
+<!-- ===================== CSS (style.css) ===================== -->
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: Verdana, sans-serif;
+  margin: 0;
+  background: #f5f7fb;
+  color: #222;
+  line-height: 1.5;
+}
+body.dark {
+  background: #1b1f2a;
+  color: #eeeeee;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #1f4e79;
+  color: #ffffff;
+  padding: 12px 20px;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+main {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 0 16px;
+  min-height: 60vh;
+}
+.hero {
+  background: #dbe8f6;
+  padding: 30px;
+  border-radius: 8px;
+  text-align: center;
+}
+body.dark .hero,
+body.dark article {
+  background: #2a3040;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 16px;
+}
+article {
+  flex: 1 1 220px;
+  background: #ffffff;
+  padding: 12px 16px;
+  border: 1px solid #ccccdd;
+  border-radius: 6px;
+}
+.btn,
+button {
+  background: #1f4e79;
+  color: #ffffff;
+  border: 0;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th,
+td {
+  border: 1px solid #888899;
+  padding: 8px;
+  text-align: left;
+}
+th {
+  background: #1f4e79;
+  color: #ffffff;
+}
+.acc {
+  cursor: pointer;
+  margin: 0;
+}
+.panel {
+  display: none;
+}
+.panel.open {
+  display: block;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 420px;
+}
+input,
+textarea {
+  padding: 8px;
+  border: 1px solid #888899;
+  border-radius: 4px;
+}
+.err,
+.bad {
+  color: #cc0000;
+  font-size: 14px;
+}
+.good {
+  color: green;
+}
+footer {
+  text-align: center;
+  background: #1f4e79;
+  color: #ffffff;
+  padding: 12px;
+  font-size: 14px;
+}
+
+/* Added for single-file version: show only the active page */
+.page {
+  display: none;
+}
+.page.active {
+  display: block;
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== Common header ===================== -->
+<header>
+  <h1>ML Education</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#concepts">Concepts</a>
+    <a href="#types">Learning Types</a>
+    <a href="#algorithms">Algorithms</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="themeBtn">Dark mode</button>
+</header>
+
+<main>
+
+  <!-- ===================== index.html (Home) ===================== -->
+  <div class="page active" id="home" data-title="Home | ML Education">
+    <section class="hero">
+      <h2>Learn Machine Learning, step by step</h2>
+      <p>A simple website for beginners: ML concepts, learning types, algorithms and a quiz.</p>
+      <a class="btn" href="#concepts">Start learning</a>
+    </section>
+    <section class="row">
+      <article>
+        <h3>Concepts</h3>
+        <p>What is ML, data, model and training.</p>
+      </article>
+      <article>
+        <h3>Learning types</h3>
+        <p>Supervised, unsupervised and reinforcement.</p>
+      </article>
+      <article>
+        <h3>Quiz</h3>
+        <p>Test yourself with 4 questions.</p>
+      </article>
+    </section>
+  </div>
+
+  <!-- ===================== concepts.html ===================== -->
+  <div class="page" id="concepts" data-title="Concepts | ML Education">
+    <h2>ML Concepts</h2>
+    <p>Click a heading to open or close it.</p>
+    <section id="accordion">
+      <article>
+        <h3 class="acc">What is Machine Learning?</h3>
+        <p class="panel">
+          ML lets computers learn patterns from data instead of being programmed with fixed rules.
+        </p>
+      </article>
+      <article>
+        <h3 class="acc">Dataset</h3>
+        <p class="panel">
+          A collection of examples. It is split into training data and testing data.
+        </p>
+      </article>
+      <article>
+        <h3 class="acc">Model</h3>
+        <p class="panel">
+          The mathematical function that learns from data and makes predictions.
+        </p>
+      </article>
+      <article>
+        <h3 class="acc">Overfitting</h3>
+        <p class="panel">
+          When a model memorises training data and performs badly on new data.
+        </p>
+      </article>
+    </section>
+  </div>
+
+  <!-- ===================== types.html ===================== -->
+  <div class="page" id="types" data-title="Learning Types | ML Education">
+    <h2>Types of Learning</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Data</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Supervised</td>
+          <td>Labelled</td>
+          <td>Spam email detection</td>
+        </tr>
+        <tr>
+          <td>Unsupervised</td>
+          <td>Unlabelled</td>
+          <td>Customer grouping</td>
+        </tr>
+        <tr>
+          <td>Reinforcement</td>
+          <td>Rewards</td>
+          <td>Game playing agent</td>
+        </tr>
+      </tbody>
+    </table>
+    <h3>Key points</h3>
+    <ul>
+      <li>Supervised: learns from input-output pairs.</li>
+      <li>Unsupervised: finds hidden structure.</li>
+      <li>Reinforcement: learns by trial and error.</li>
+    </ul>
+  </div>
+
+  <!-- ===================== algorithms.html ===================== -->
+  <div class="page" id="algorithms" data-title="Algorithms | ML Education">
+    <h2>Common Algorithms</h2>
+    <label for="search">Search algorithm: </label>
+    <input type="text" id="search" placeholder="e.g. tree">
+    <p id="count"></p>
+    <section id="algoList" class="row"></section>
+    <h3>Loaded from XML file</h3>
+    <button id="xmlBtn" class="btn">Load data.xml</button>
+    <button id="wfBtn" class="btn">Check well-formed</button>
+    <p id="xmlMsg"></p>
+    <ul id="xmlList"></ul>
+  </div>
+
+  <!-- ===================== quiz.html ===================== -->
+  <div class="page" id="quiz" data-title="Quiz | ML Education">
+    <h2>ML Quiz</h2>
+    <form id="quizForm">
+      <div id="questions"></div>
+      <button type="submit" class="btn">Submit</button>
+    </form>
+    <p id="result"></p>
+  </div>
+
+  <!-- ===================== contact.html ===================== -->
+  <div class="page" id="contact" data-title="Contact | ML Education">
+    <h2>Contact / Feedback</h2>
+    <form id="contactForm" novalidate>
+      <label for="name">Name</label>
+      <input id="name" type="text">
+      <span class="err" id="e1"></span>
+
+      <label for="email">Email</label>
+      <input id="email" type="email">
+      <span class="err" id="e2"></span>
+
+      <label for="msg">Message</label>
+      <textarea id="msg" rows="4"></textarea>
+      <span class="err" id="e3"></span>
+
+      <button type="submit" class="btn">Send</button>
+    </form>
+    <p id="ok"></p>
+  </div>
+
+</main>
+
+<!-- ===================== Common footer ===================== -->
+<footer>
+  <p>Adesh Jain | BTTC26O1003 | Web Technology Lab 34261107 | MITS Gwalior</p>
+</footer>
+
+<!-- ===================== XML (data.xml) embedded ===================== -->
+<script type="application/xml" id="dataXml">
+<?xml version="1.0" encoding="UTF-8"?>
+<algorithms>
+  <algorithm id="1">
+    <name>Linear Regression</name>
+    <type>Supervised</type>
+    <use>Predict numbers</use>
+  </algorithm>
+  <algorithm id="2">
+    <name>Decision Tree</name>
+    <type>Supervised</type>
+    <use>Classification</use>
+  </algorithm>
+  <algorithm id="3">
+    <name>K-Means</name>
+    <type>Unsupervised</type>
+    <use>Clustering</use>
+  </algorithm>
+  <algorithm id="4">
+    <name>Q-Learning</name>
+    <type>Reinforcement</type>
+    <use>Game agents</use>
+  </algorithm>
+</algorithms>
+</script>
+
+<!-- ===================== JavaScript (script.js) ===================== -->
+<script>
+/* ---------- Page switching (added for single-file version) ---------- */
+function showPage() {
+  const id = (location.hash || '#home').substring(1);
+  const pages = document.querySelectorAll('.page');
+  let found = false;
+  pages.forEach(function (p) {
+    if (p.id === id) {
+      p.classList.add('active');
+      document.title = p.dataset.title;
+      found = true;
+    } else {
+      p.classList.remove('active');
+    }
+  });
+  if (!found) {
+    document.getElementById('home').classList.add('active');
+    document.title = 'Home | ML Education';
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', showPage);
+showPage();
+
+/* ---------- Dark mode ---------- */
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.addEventListener('click', function () {
+  document.body.classList.toggle('dark');
+  if (document.body.classList.contains('dark')) {
+    themeBtn.textContent = 'Light mode';
+  } else {
+    themeBtn.textContent = 'Dark mode';
+  }
+});
+
+/* ---------- Accordion ---------- */
+const headings = document.querySelectorAll('.acc');
+headings.forEach(function (h) {
+  h.addEventListener('click', function () {
+    const panel = h.parentElement.querySelector('.panel');
+    panel.classList.toggle('open');
+  });
+});
+
+/* ---------- Algorithms: live search ---------- */
+const algos = [
+  ['Linear Regression', 'Supervised'],
+  ['Logistic Regression', 'Supervised'],
+  ['Decision Tree', 'Supervised'],
+  ['K-Means', 'Unsupervised'],
+  ['PCA', 'Unsupervised'],
+  ['Q-Learning', 'Reinforcement']
+];
+const list = document.getElementById('algoList');
+
+function showAlgos(text) {
+  list.innerHTML = '';
+  const found = algos.filter(function (a) {
+    return a[0].toLowerCase().includes(text.toLowerCase());
+  });
+  found.forEach(function (a) {
+    const card = document.createElement('article');
+    card.innerHTML = '<h3>' + a[0] + '</h3><p>' + a[1] + '</p>';
+    list.appendChild(card);
+  });
+  document.getElementById('count').textContent = found.length + ' algorithm(s) found';
+}
+
+if (list) {
+  showAlgos('');
+  document.getElementById('search').addEventListener('input', function (e) {
+    showAlgos(e.target.value);
+  });
+
+  /* ---------- XML (embedded data.xml, so no server is needed) ---------- */
+  let xmlText = '';
+  async function getXml() {
+    const msg = document.getElementById('xmlMsg');
+    try {
+      xmlText = document.getElementById('dataXml').textContent.trim();
+      return true;
+    } catch (error) {
+      msg.textContent = 'Could not load XML.';
+      return false;
+    }
+  }
+
+  document.getElementById('xmlBtn').addEventListener('click', async function () {
+    if (!(await getXml())) return;
+    const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+    const ul = document.getElementById('xmlList');
+    ul.innerHTML = '';
+    doc.querySelectorAll('algorithm').forEach(function (node) {
+      const li = document.createElement('li');
+      li.textContent =
+        node.querySelector('name').textContent + ' - ' +
+        node.querySelector('type').textContent + ' - ' +
+        node.querySelector('use').textContent;
+      ul.appendChild(li);
+    });
+    document.getElementById('xmlMsg').textContent = 'XML loaded.';
+  });
+
+  document.getElementById('wfBtn').addEventListener('click', async function () {
+    if (!(await getXml())) return;
+    const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+    const error = doc.querySelector('parsererror');
+    document.getElementById('xmlMsg').textContent =
+      error ? 'XML is NOT well-formed.' : 'XML is well-formed.';
+  });
+}
+
+/* ---------- Quiz ---------- */
+const quiz = [
+  ['Which learning type uses labelled data?', ['Supervised', 'Unsupervised', 'Reinforcement'], 0],
+  ['K-Means is used for?', ['Regression', 'Clustering', 'Rewards'], 1],
+  ['Learning by rewards is called?', ['Supervised', 'Unsupervised', 'Reinforcement'], 2],
+  ['Memorising training data is called?', ['Overfitting', 'Testing', 'Labelling'], 0]
+];
+const questionBox = document.getElementById('questions');
+if (questionBox) {
+  quiz.forEach(function (q, i) {
+    const fieldset = document.createElement('fieldset');
+    let html = '<legend>' + (i + 1) + '. ' + q[0] + '</legend>';
+    q[1].forEach(function (option, j) {
+      html += '<label><input type="radio" name="q' + i + '" value="' + j + '"> ' +
+        option + '</label><br>';
+    });
+    fieldset.innerHTML = html;
+    questionBox.appendChild(fieldset);
+  });
+
+  document.getElementById('quizForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    let score = 0;
+    let unanswered = 0;
+    quiz.forEach(function (q, i) {
+      const chosen = document.querySelector('input[name="q' + i + '"]:checked');
+      if (!chosen) {
+        unanswered++;
+      } else if (Number(chosen.value) === q[2]) {
+        score++;
+      }
+    });
+    const result = document.getElementById('result');
+    if (unanswered > 0) {
+      result.textContent = 'Please answer all questions.';
+      result.className = 'bad';
+    } else {
+      result.textContent = 'Your score: ' + score + ' / ' + quiz.length;
+      result.className = 'good';
+    }
+  });
+}
+
+/* ---------- Contact form validation ---------- */
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('msg').value.trim();
+
+    const nameError = name.length < 3 ? 'Name must be at least 3 characters.' : '';
+    const emailError = /^\S+@\S+\.\S+$/.test(email) ? '' : 'Enter a valid email.';
+    const msgError = message.length < 10 ? 'Message must be at least 10 characters.' : '';
+
+    document.getElementById('e1').textContent = nameError;
+    document.getElementById('e2').textContent = emailError;
+    document.getElementById('e3').textContent = msgError;
+
+    const ok = document.getElementById('ok');
+    if (nameError || emailError || msgError) {
+      ok.textContent = '';
+    } else {
+      ok.textContent = 'Thank you, ' + name + '! Message sent.';
+      ok.className = 'good';
+    }
+  });
+}
+</script>
+</body>
+</html>
